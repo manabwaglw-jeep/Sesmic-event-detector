@@ -1,0 +1,322 @@
+========================================================================
+  EARTHQUAKE GUARD — FEATURE VALIDATION & EXPLORATORY ANALYSIS
+  Training set only.  Date: feature_analysis.py
+========================================================================
+
+[1] LOADING DATA
+--------------------------------------------------
+  train_features.csv loaded:  7,509 rows × 56 columns
+  Earthquake traces : 6,809  (label = 1)
+  Noise traces      : 700  (label = 0)
+  Metadata columns  : 12
+  Feature columns   : 44
+
+  Feature data types:
+    float64: 44 features
+
+  NaN values in features : 0
+  Inf values in features : 0
+  [PASS] Feature matrix is clean (no NaN or Inf).
+  Sanity check [val]: 1,654 rows, NaN=0, Inf=0
+  Sanity check [test]: 1,837 rows, NaN=0, Inf=0
+
+  Feature names (44):
+      1. E_mean
+      2. E_std
+      3. E_rms
+      4. E_min
+      5. E_max
+      6. E_peak_to_peak
+      7. E_crest_factor
+      8. E_zero_crossing_rate
+      9. E_dominant_freq
+     10. E_spectral_centroid
+     11. E_total_spectral_power
+     12. E_band_energy_1_5Hz
+     13. E_band_energy_5_10Hz
+     14. E_band_energy_10_20Hz
+     15. N_mean
+     16. N_std
+     17. N_rms
+     18. N_min
+     19. N_max
+     20. N_peak_to_peak
+     21. N_crest_factor
+     22. N_zero_crossing_rate
+     23. N_dominant_freq
+     24. N_spectral_centroid
+     25. N_total_spectral_power
+     26. N_band_energy_1_5Hz
+     27. N_band_energy_5_10Hz
+     28. N_band_energy_10_20Hz
+     29. Z_mean
+     30. Z_std
+     31. Z_rms
+     32. Z_min
+     33. Z_max
+     34. Z_peak_to_peak
+     35. Z_crest_factor
+     36. Z_zero_crossing_rate
+     37. Z_dominant_freq
+     38. Z_spectral_centroid
+     39. Z_total_spectral_power
+     40. Z_band_energy_1_5Hz
+     41. Z_band_energy_5_10Hz
+     42. Z_band_energy_10_20Hz
+     43. vm_rms
+     44. vm_peak_to_peak
+
+[2] PER-CLASS STATISTICS (train set)
+--------------------------------------------------
+  Saved: feature_summary.csv  (44 rows)
+
+[3] UNIVARIATE SEPARATION — COHEN'S d
+--------------------------------------------------
+  Interpretation: Cohen's d = (mu_EQ - mu_noise) / pooled_std
+  |d| < 0.2: negligible   0.2–0.5: small   0.5–0.8: medium   >0.8: large
+
+  Top 15 most separating features (|Cohen's d|):
+    N_crest_factor                       d = +1.422  (large)
+    Z_crest_factor                       d = +1.276  (large)
+    E_crest_factor                       d = +1.246  (large)
+    E_mean                               d = +0.309  (small)
+    N_std                                d = +0.200  (small)
+    N_rms                                d = +0.200  (small)
+    E_rms                                d = +0.182  (negligible)
+    E_std                                d = +0.182  (negligible)
+    N_zero_crossing_rate                 d = -0.166  (negligible)
+    N_peak_to_peak                       d = +0.164  (negligible)
+    E_max                                d = +0.162  (negligible)
+    E_zero_crossing_rate                 d = -0.155  (negligible)
+    N_min                                d = -0.155  (negligible)
+    N_max                                d = +0.150  (negligible)
+    Z_dominant_freq                      d = +0.149  (negligible)
+
+  Bottom 10 least separating features:
+    N_band_energy_5_10Hz                 d = +0.052  (negligible)
+    E_spectral_centroid                  d = -0.051  (negligible)
+    N_band_energy_10_20Hz                d = +0.050  (negligible)
+    E_total_spectral_power               d = +0.046  (negligible)
+    vm_rms                               d = +0.034  (negligible)
+    E_band_energy_5_10Hz                 d = +0.034  (negligible)
+    Z_max                                d = +0.030  (negligible)
+    E_band_energy_10_20Hz                d = +0.004  (negligible)
+    N_mean                               d = -0.003  (negligible)
+    E_dominant_freq                      d = +0.001  (negligible)
+
+  Summary: 3 large | 0 medium | 3 small | 38 negligible effect sizes
+  Saved: effect_sizes.csv
+
+[4] FEATURE CORRELATIONS
+--------------------------------------------------
+  Full 44×44 Pearson correlation matrix saved.
+
+  Correlated pairs with |r| >= 0.9:  38
+    r = +1.0000   E_std  <->  E_rms
+    r = +1.0000   Z_std  <->  Z_rms
+    r = +1.0000   N_std  <->  N_rms
+    r = +0.9998   Z_total_spectral_power  <->  Z_band_energy_1_5Hz
+    r = +0.9844   Z_total_spectral_power  <->  Z_band_energy_5_10Hz
+    r = +0.9808   Z_band_energy_1_5Hz  <->  Z_band_energy_5_10Hz
+    r = +0.9730   Z_rms  <->  Z_band_energy_5_10Hz
+    r = +0.9730   Z_std  <->  Z_band_energy_5_10Hz
+    r = +0.9668   Z_band_energy_5_10Hz  <->  Z_band_energy_10_20Hz
+    r = -0.9600   E_min  <->  E_peak_to_peak
+    r = +0.9585   E_zero_crossing_rate  <->  N_zero_crossing_rate
+    r = +0.9583   Z_rms  <->  Z_band_energy_10_20Hz
+    r = +0.9583   Z_std  <->  Z_band_energy_10_20Hz
+    r = +0.9548   E_max  <->  E_peak_to_peak
+    r = +0.9473   E_spectral_centroid  <->  N_spectral_centroid
+    r = +0.9366   Z_rms  <->  Z_total_spectral_power
+    r = +0.9366   Z_std  <->  Z_total_spectral_power
+    r = +0.9323   N_max  <->  N_peak_to_peak
+    r = +0.9310   Z_rms  <->  Z_band_energy_1_5Hz
+    r = +0.9310   Z_std  <->  Z_band_energy_1_5Hz
+    r = -0.9274   N_min  <->  N_peak_to_peak
+    r = +0.9261   E_std  <->  E_peak_to_peak
+    r = +0.9261   E_rms  <->  E_peak_to_peak
+    r = +0.9245   N_total_spectral_power  <->  N_band_energy_5_10Hz
+    r = +0.9167   N_rms  <->  N_peak_to_peak
+    r = +0.9167   N_std  <->  N_peak_to_peak
+    r = +0.9142   Z_total_spectral_power  <->  Z_band_energy_10_20Hz
+    r = +0.9078   E_zero_crossing_rate  <->  Z_zero_crossing_rate
+    r = +0.9070   Z_rms  <->  vm_rms
+    r = +0.9070   Z_std  <->  vm_rms
+    r = +0.9063   N_zero_crossing_rate  <->  Z_zero_crossing_rate
+    r = +0.9062   Z_band_energy_1_5Hz  <->  Z_band_energy_10_20Hz
+    r = +0.9061   E_std  <->  N_std
+    r = +0.9061   E_std  <->  N_rms
+    r = +0.9061   E_rms  <->  N_std
+    r = +0.9061   E_rms  <->  N_rms
+    r = +0.9032   E_band_energy_5_10Hz  <->  N_band_energy_5_10Hz
+    r = +0.9027   E_total_spectral_power  <->  E_band_energy_5_10Hz
+
+[5] SUSPICIOUS FEATURE CHECKS
+--------------------------------------------------
+  Near-constant features (CV < 0.01):  0
+
+  Features with extreme outliers (>1% beyond 10×IQR):  32
+    E_mean                               658 outliers (8.8%)
+    E_std                                356 outliers (4.7%)
+    E_rms                                356 outliers (4.7%)
+    E_min                                389 outliers (5.2%)
+    E_max                                392 outliers (5.2%)
+    E_peak_to_peak                       391 outliers (5.2%)
+    E_total_spectral_power               914 outliers (12.2%)
+    E_band_energy_1_5Hz                  921 outliers (12.3%)
+    E_band_energy_5_10Hz                 908 outliers (12.1%)
+    E_band_energy_10_20Hz                932 outliers (12.4%)
+    N_mean                               645 outliers (8.6%)
+    N_std                                337 outliers (4.5%)
+    N_rms                                337 outliers (4.5%)
+    N_min                                390 outliers (5.2%)
+    N_max                                381 outliers (5.1%)
+
+  Low-separation features (|d| < 0.2):  38
+    E_std                                |d| = 0.1816
+    E_rms                                |d| = 0.1816
+    E_min                                |d| = 0.0962
+    E_max                                |d| = 0.1616
+    E_peak_to_peak                       |d| = 0.1336
+    E_zero_crossing_rate                 |d| = 0.1552
+    E_dominant_freq                      |d| = 0.0012
+    E_spectral_centroid                  |d| = 0.0515
+    E_total_spectral_power               |d| = 0.0460
+    E_band_energy_1_5Hz                  |d| = 0.0546
+    E_band_energy_5_10Hz                 |d| = 0.0336
+    E_band_energy_10_20Hz                |d| = 0.0035
+    N_mean                               |d| = 0.0025
+    N_min                                |d| = 0.1547
+    N_max                                |d| = 0.1498
+    N_peak_to_peak                       |d| = 0.1637
+    N_zero_crossing_rate                 |d| = 0.1660
+    N_dominant_freq                      |d| = 0.0537
+    N_spectral_centroid                  |d| = 0.0579
+    N_total_spectral_power               |d| = 0.0677
+    N_band_energy_1_5Hz                  |d| = 0.0675
+    N_band_energy_5_10Hz                 |d| = 0.0516
+    N_band_energy_10_20Hz                |d| = 0.0501
+    Z_mean                               |d| = 0.0849
+    Z_std                                |d| = 0.0587
+    Z_rms                                |d| = 0.0587
+    Z_min                                |d| = 0.0664
+    Z_max                                |d| = 0.0297
+    Z_peak_to_peak                       |d| = 0.0561
+    Z_zero_crossing_rate                 |d| = 0.1374
+    Z_dominant_freq                      |d| = 0.1487
+    Z_spectral_centroid                  |d| = 0.0737
+    Z_total_spectral_power               |d| = 0.1224
+    Z_band_energy_1_5Hz                  |d| = 0.1230
+    Z_band_energy_5_10Hz                 |d| = 0.1139
+    Z_band_energy_10_20Hz                |d| = 0.1024
+    vm_rms                               |d| = 0.0342
+    vm_peak_to_peak                      |d| = 0.0707
+
+  Saved: suspicious_features.csv
+
+[6] FILTER CHOICE ANALYSIS (1 – 20 Hz)
+--------------------------------------------------
+
+  Component: E
+    [EQ]  dominant_freq: mean=6.27 Hz  median=4.84 Hz  [1.42, 14.94] Hz (5–95 pct)
+      E_band_energy_1_5Hz                       mean frac = 38.0%  std = 29.0%
+      E_band_energy_5_10Hz                      mean frac = 32.3%  std = 15.9%
+      E_band_energy_10_20Hz                     mean frac = 29.8%  std = 24.4%
+    [Noise]  dominant_freq: mean=6.27 Hz  median=3.55 Hz  [1.07, 16.66] Hz (5–95 pct)
+      E_band_energy_1_5Hz                       mean frac = 42.9%  std = 30.5%
+      E_band_energy_5_10Hz                      mean frac = 20.5%  std = 14.1%
+      E_band_energy_10_20Hz                     mean frac = 36.8%  std = 26.9%
+
+  Component: N
+    [EQ]  dominant_freq: mean=6.16 Hz  median=4.67 Hz  [1.38, 15.29] Hz (5–95 pct)
+      N_band_energy_1_5Hz                       mean frac = 38.3%  std = 29.2%
+      N_band_energy_5_10Hz                      mean frac = 32.0%  std = 16.2%
+      N_band_energy_10_20Hz                     mean frac = 29.8%  std = 24.5%
+    [Noise]  dominant_freq: mean=5.92 Hz  median=3.00 Hz  [1.07, 16.39] Hz (5–95 pct)
+      N_band_energy_1_5Hz                       mean frac = 43.0%  std = 30.4%
+      N_band_energy_5_10Hz                      mean frac = 20.3%  std = 14.5%
+      N_band_energy_10_20Hz                     mean frac = 36.8%  std = 27.1%
+
+  Component: Z
+    [EQ]  dominant_freq: mean=6.80 Hz  median=5.33 Hz  [1.38, 15.62] Hz (5–95 pct)
+      Z_band_energy_1_5Hz                       mean frac = 34.7%  std = 27.3%
+      Z_band_energy_5_10Hz                      mean frac = 30.3%  std = 13.6%
+      Z_band_energy_10_20Hz                     mean frac = 35.1%  std = 25.4%
+    [Noise]  dominant_freq: mean=6.09 Hz  median=3.49 Hz  [1.06, 16.48] Hz (5–95 pct)
+      Z_band_energy_1_5Hz                       mean frac = 41.4%  std = 28.8%
+      Z_band_energy_5_10Hz                      mean frac = 21.0%  std = 14.4%
+      Z_band_energy_10_20Hz                     mean frac = 37.8%  std = 25.3%
+
+  Band energy near-zero check (fraction of traces where band < 1% of total):
+    E_band_energy_1_5Hz                       1.5% of traces have < 1% of total power here
+    E_band_energy_5_10Hz                      0.9% of traces have < 1% of total power here
+    E_band_energy_10_20Hz                     7.4% of traces have < 1% of total power here
+    N_band_energy_1_5Hz                       1.9% of traces have < 1% of total power here
+    N_band_energy_5_10Hz                      0.9% of traces have < 1% of total power here
+    N_band_energy_10_20Hz                     7.3% of traces have < 1% of total power here
+    Z_band_energy_1_5Hz                       2.2% of traces have < 1% of total power here
+    Z_band_energy_5_10Hz                      0.6% of traces have < 1% of total power here
+    Z_band_energy_10_20Hz                     4.3% of traces have < 1% of total power here
+
+[7] GENERATING VISUALIZATIONS
+--------------------------------------------------
+  Saved: 01_class_distribution.png
+  Saved: 02_top_features_boxplot.png
+  Saved: 03_dominant_freq_violin.png
+  Saved: 04_band_energy_fractions.png
+  Saved: 05_dominant_freq_histogram.png
+  Saved: 06_correlation_heatmap.png
+
+[8] READINESS ASSESSMENT
+--------------------------------------------------
+
+  Total features validated : 44
+  All finite?              : YES
+  Near-constant features   : 0
+  Features w/ ext. outliers: 32
+  Low-separation features  : 38
+
+  Most separating features (|d| >= 0.8 = 'large'):
+    N_crest_factor                       |d| = 1.422
+    Z_crest_factor                       |d| = 1.276
+    E_crest_factor                       |d| = 1.246
+
+  High-correlation groups (|r| >= 0.9):
+    r = +1.0000   E_std  <->  E_rms
+    r = +1.0000   Z_std  <->  Z_rms
+    r = +1.0000   N_std  <->  N_rms
+    r = +0.9998   Z_total_spectral_power  <->  Z_band_energy_1_5Hz
+    r = +0.9844   Z_total_spectral_power  <->  Z_band_energy_5_10Hz
+    r = +0.9808   Z_band_energy_1_5Hz  <->  Z_band_energy_5_10Hz
+    r = +0.9730   Z_rms  <->  Z_band_energy_5_10Hz
+    r = +0.9730   Z_std  <->  Z_band_energy_5_10Hz
+    r = +0.9668   Z_band_energy_5_10Hz  <->  Z_band_energy_10_20Hz
+    r = -0.9600   E_min  <->  E_peak_to_peak
+    r = +0.9585   E_zero_crossing_rate  <->  N_zero_crossing_rate
+    r = +0.9583   Z_rms  <->  Z_band_energy_10_20Hz
+    r = +0.9583   Z_std  <->  Z_band_energy_10_20Hz
+    r = +0.9548   E_max  <->  E_peak_to_peak
+    r = +0.9473   E_spectral_centroid  <->  N_spectral_centroid
+    r = +0.9366   Z_rms  <->  Z_total_spectral_power
+    r = +0.9366   Z_std  <->  Z_total_spectral_power
+    r = +0.9323   N_max  <->  N_peak_to_peak
+    r = +0.9310   Z_rms  <->  Z_band_energy_1_5Hz
+    r = +0.9310   Z_std  <->  Z_band_energy_1_5Hz
+    r = -0.9274   N_min  <->  N_peak_to_peak
+    r = +0.9261   E_std  <->  E_peak_to_peak
+    r = +0.9261   E_rms  <->  E_peak_to_peak
+    r = +0.9245   N_total_spectral_power  <->  N_band_energy_5_10Hz
+    r = +0.9167   N_rms  <->  N_peak_to_peak
+    r = +0.9167   N_std  <->  N_peak_to_peak
+    r = +0.9142   Z_total_spectral_power  <->  Z_band_energy_10_20Hz
+    r = +0.9078   E_zero_crossing_rate  <->  Z_zero_crossing_rate
+    r = +0.9070   Z_rms  <->  vm_rms
+    r = +0.9070   Z_std  <->  vm_rms
+    r = +0.9063   N_zero_crossing_rate  <->  Z_zero_crossing_rate
+    r = +0.9062   Z_band_energy_1_5Hz  <->  Z_band_energy_10_20Hz
+    r = +0.9061   E_std  <->  N_std
+    r = +0.9061   E_std  <->  N_rms
+    r = +0.9061   E_rms  <->  N_std
+    r = +0.9061   E_rms  <->  N_rms
+    r = +0.9032   E_band_energy_5_10Hz  <->  N_band_energy_5_10Hz
+    r = +0.9027   E_total_spectral_power  <->  E_band_energy_5_10Hz

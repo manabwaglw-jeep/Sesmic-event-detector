@@ -1,0 +1,185 @@
+====================================================================
+  EARTHQUAKE GUARD — DIFFICULT EVENT INVESTIGATION
+  Focus: source_ids 1122781, 1107051, 1112961
+====================================================================
+
+[1] LOADING DATA
+--------------------------------------------------------------------
+  Events metadata columns available: 115
+  Source characteristic columns used: ['source_magnitude', 'source_depth_km', 'source_magnitude_type', 'source_latitude_deg', 'source_longitude_deg', 'path_ep_distance_km', 'path_hyp_distance_km']
+  Timing columns available: []
+  Val EQ traces: 1,504  |  unique source_ids: 45
+
+[2] SOURCE-LEVEL SUMMARY — ALL VALIDATION EARTHQUAKE EVENTS
+--------------------------------------------------------------------
+  Saved: difficult_events_analysis.csv  (45 events)
+
+[3] DETAILED PROFILE — THREE DIFFICULT EVENTS
+--------------------------------------------------------------------
+
+  PHYSICAL CHARACTERISTICS OF DIFFICULT EVENTS:
+
+  source_id      Mag  Depth(km)   Type n_traces   n_FN  FN rate mean ep_dist(km) mean hyp_dist(km)
+-----------------------------------------------------------------------------------------------
+  1122781        3.5      394.9              41     14     0.34            146.9             422.1
+  1107051        2.2      153.3              14      8     0.57             63.5             167.4
+  1112961        2.0        7.1               7      4     0.57             62.9              63.3
+
+  WAVEFORM FEATURE MEANS — DIFFICULT EVENTS:
+
+  source_id          Z_crest       N_crest       E_crest         Z_std         N_std         Z_p2p         N_p2p        Z_domF    mean_P(EQ)
+------------------------------------------------------------------------------------------------------------------------------------------
+  1122781             11.330         9.229         9.084        65.018        86.742      1387.242      1450.949         4.435         0.634
+  1107051             11.118         7.758         7.970        27.162        31.635       507.959       443.929         3.651         0.466
+  1112961              8.150         6.463         5.523        27.852        52.956       426.080       689.904         5.958         0.340
+
+  REFERENCE — ALL WELL-DETECTED EQ EVENTS (fn_rate = 0.0):
+  Count: 25 events  (1410 traces)
+  easy_events         14.262        15.441        15.277       719.450      1410.891     18956.767     46602.939         6.701         0.951
+
+  REFERENCE — ALL CORRECTLY DETECTED EQ TRACES (TP):
+  ALL TP              14.064        14.951        14.955       739.835      1365.804     21806.806     43801.786         6.339         0.951
+  ALL FN               7.616         6.112         6.166        27.493        44.180       367.963       519.624         5.617         0.317
+
+[4] PER-TRACE BREAKDOWN — DIFFICULT EVENTS
+--------------------------------------------------------------------
+
+  source_id=1122781  Magnitude=3.5  Depth=394.9 km
+  trace_name                                ep_dist  Z_crest  N_crest        Z_p2p   P(EQ)  pred
+-----------------------------------------------------------------------------------------------
+  1122781.IV.BULG..HN                         115.6    4.194    4.695          2.3  0.0428    FN
+  1122781.IV.MMN..HH                          141.8    6.671    6.483        673.2  0.0836    FN
+  1122781.IV.CMPR..HH                         134.5    6.097    5.750        477.0  0.1129    FN
+  1122781.IV.SIRI..HN                         152.4    5.034    5.268          2.7  0.2933    FN
+  1122781.IV.IACL..HH                          81.5   11.730    6.005       1049.1  0.3125    FN
+  1122781.IV.NOV..HH                          144.4    9.301    7.704       2579.1  0.3254    FN
+  1122781.IV.SCHR..EH                         167.1   10.278    4.794        125.4  0.3296    FN
+  1122781.MN.CUC..HL                          135.6    5.844    5.689          2.5  0.3472    FN
+  1122781.IV.CAR1..HN                         142.2    6.839    4.512         23.2  0.3565    FN
+  1122781.MN.CUC..HH                          135.6    8.421    6.034        193.4  0.3739    FN
+  1122781.IV.BULG..HH                         115.6    7.718    4.565        439.7  0.3788    FN
+  1122781.IV.SIRI..HH                         152.4    6.762    6.661        344.9  0.4073    FN
+  1122781.IV.CET2..HH                         123.8    9.985    7.561       2131.4  0.4165    FN
+  1122781.IV.CELI..HN                         168.5   19.673    7.101         16.7  0.4751    FN
+  1122781.IV.MILZ..HH                         123.0    8.833    6.105       2457.5  0.5040    TP
+  1122781.IV.MGR..HN                          130.2    5.339    5.377         13.3  0.5221    TP
+  1122781.MN.CEL..HL                          159.4   14.694   10.700         37.0  0.5570    TP
+  1122781.MN.CEL..HH                          159.4    8.361    8.716       1167.9  0.5599    TP
+  1122781.IV.JOPP..HN                         134.9   13.895   10.264         37.7  0.6117    TP
+  1122781.IV.CDRU..HH                         151.6    9.196    8.180        237.9  0.6382    TP
+  1122781.IV.MSFR..HH                         134.9    9.208    5.556        636.7  0.6979    TP
+  1122781.IV.IFIL..HH                          76.0    8.711    6.442       6372.5  0.7155    TP
+  1122781.IV.MGR..HH                          130.2   14.660    9.964        666.9  0.7550    TP
+  1122781.IV.MTSN..HH                         152.0   10.093    7.395        448.3  0.7581    TP
+  1122781.IV.GRI..EH                          167.5   10.750   69.970        273.4  0.7592    TP
+  1122781.IV.GIB..HH                          147.4   10.227    8.762        369.4  0.8262    TP
+  1122781.IV.MPNC..HH                         140.3    9.506    7.531       2136.3  0.8319    TP
+  1122781.IV.CELI..HH                         168.5   15.602    8.321       1436.3  0.8393    TP
+  1122781.IV.JOPP..HH                         134.9   13.455    8.732       3409.3  0.8408    TP
+  1122781.IV.SERS..HN                         185.2   23.168   11.972         23.8  0.8713    TP
+  1122781.MN.TIP..HH                          189.6   16.581    8.653       1452.5  0.9022    TP
+  1122781.IV.LADO..EH                         208.5    9.089    7.153        579.7  0.9045    TP
+  1122781.IV.SERS..HH                         185.2   20.620    9.576       4084.9  0.9123    TP
+  1122781.IV.MSRU..HH                         136.7   14.815   10.430       2165.4  0.9216    TP
+  1122781.IV.MCSR..HH                         143.7   15.447   11.299       2976.8  0.9644    TP
+  1122781.IV.IVPL..HH                         103.4   14.090    8.153       5372.7  0.9677    TP
+  1122781.IV.PLAC..HH                         185.3   13.543    8.034       3061.9  0.9716    TP
+  1122781.IV.SOLUN..HH                        156.7   18.784   10.660        750.1  0.9755    TP
+  1122781.IV.CORL..HH                         186.2    9.304    8.680       1751.1  0.9757    TP
+  1122781.IV.CAR1..HH                         142.2    8.088    6.978       1570.8  0.9833    TP
+  1122781.IV.ALJA..HH                         180.9   19.914   11.960       5326.3  0.9877    TP
+
+  source_id=1107051  Magnitude=2.2  Depth=153.3 km
+  trace_name                                ep_dist  Z_crest  N_crest        Z_p2p   P(EQ)  pred
+-----------------------------------------------------------------------------------------------
+  1107051.MN.CEL..HH                           51.9    4.304    5.158        443.4  0.0388    FN
+  1107051.IV.CAR1..HN                         108.0    4.380    5.458          8.9  0.1241    FN
+  1107051.IV.MTTG..HH                          62.9    7.744    4.698        502.9  0.1273    FN
+  1107051.IV.JOPP..HN                          43.6   12.784    8.196         10.9  0.2642    FN
+  1107051.MN.CEL..HL                           51.9   18.997   10.647         13.3  0.2929    FN
+  1107051.IV.MPNC..HH                          41.4    6.557    5.236        602.0  0.3096    FN
+  1107051.IV.CAR1..HH                         108.0    8.027    7.277        320.3  0.4051    FN
+  1107051.IV.SOI..EH                           75.6   12.630    7.064        141.4  0.4108    FN
+  1107051.IV.MSCL..HH                          46.6   15.443    9.690       1925.2  0.6393    TP
+  1107051.IV.MSRU..HH                          29.7    7.512    9.485        237.0  0.7112    TP
+  1107051.IV.JOPP..HH                          43.6   11.715   12.285        512.4  0.7128    TP
+  1107051.IV.MPAZ..HH                          82.2    4.338    9.103        435.0  0.7791    TP
+  1107051.IV.PLAC..HH                          91.1   27.149    7.018       1336.6  0.8082    TP
+  1107051.IV.MCSR..HH                          52.4   14.067    7.301        622.0  0.8964    TP
+
+  source_id=1112961  Magnitude=2.0  Depth=7.1 km
+  trace_name                                ep_dist  Z_crest  N_crest        Z_p2p   P(EQ)  pred
+-----------------------------------------------------------------------------------------------
+  1112961.NI.CGRP..HH                          58.7    5.634    4.983        111.4  0.1001    FN
+  1112961.IV.APPI..EH                          37.6    9.658    6.329        374.5  0.1012    FN
+  1112961.SI.RISI..HH                         114.2    7.430    5.308        327.6  0.2252    FN
+  1112961.SI.ABSI..HH                          66.2    8.941    3.621        418.8  0.3085    FN
+  1112961.IV.MAGA..HH                          57.6    7.945    7.017        324.2  0.5042    TP
+  1112961.IV.ROVR..HH                          55.7    5.059    8.370        464.6  0.5550    TP
+  1112961.IV.MABI..HH                          50.1   12.385    9.612        961.5  0.5848    TP
+
+[5] STATISTICAL COMPARISON — DIFFICULT vs WELL-DETECTED EVENTS
+--------------------------------------------------------------------
+  Feature                          Difficult mean  Difficult med   Easy mean    Easy med
+-------------------------------------------------------------------------------------
+  source_magnitude                          3.037          3.500       2.375       2.400
+  source_depth_km                         296.561        394.900      11.626      10.500
+  path_ep_distance_km                     118.603        134.711      46.697      33.689
+  path_hyp_distance_km                    324.104        417.245      49.080      35.803
+  Z_crest_factor                           10.923          9.405      13.940      13.119
+  N_crest_factor                            8.585          7.348      14.869      14.157
+  E_crest_factor                            8.431          7.132      14.882      14.043
+  Z_std                                    52.274         27.519     740.746      66.342
+  N_std                                    70.484         46.663    1368.339     108.304
+  Z_peak_to_peak                         1080.176        470.820   21835.654    1638.402
+  N_peak_to_peak                         1137.633        622.045   43895.276    2848.342
+  Z_dominant_freq                           4.430          2.271       6.392       4.679
+  prob_eq_rf                                0.563          0.558       0.942       0.989
+
+[6] MAGNITUDE AND DEPTH OF ALL VALIDATION EVENTS
+--------------------------------------------------------------------
+  Metric                  Difficult events  All other val EQ events
+----------------------------------------------------------------------
+  Magnitude mean                      3.04                     2.37
+  Magnitude range               (2.0, 3.5)               (0.9, 3.5)
+  Depth (km) mean                   296.56                    11.63
+  Depth (km) range            (7.1, 394.9)              (3.9, 35.8)
+
+[7] GENERATING VISUALIZATIONS
+--------------------------------------------------------------------
+  Saved: 09_difficult_vs_easy_features.png
+  Saved: 11_difficult_events_distance.png
+  Saved: 12_difficult_events_crest_factor.png
+
+[8] KEY FINDINGS
+====================================================================
+
+  source_id = 1122781
+    Magnitude      : 3.5
+    Depth          : 394.9 km
+    Val traces     : 41  (FN=14, FN rate=34%)
+    Mean ep dist   : 146.9 km  (range 76-208 km)
+    Mean Z_crest   : 11.330  (all-TP mean ~= 14.064)
+    Mean prob_EQ   : 0.6344
+
+  source_id = 1107051
+    Magnitude      : 2.2
+    Depth          : 153.3 km
+    Val traces     : 14  (FN=8, FN rate=57%)
+    Mean ep dist   : 63.5 km  (range 30-108 km)
+    Mean Z_crest   : 11.118  (all-TP mean ~= 14.064)
+    Mean prob_EQ   : 0.4657
+
+  source_id = 1112961
+    Magnitude      : 2.0
+    Depth          : 7.1 km
+    Val traces     : 7  (FN=4, FN rate=57%)
+    Mean ep dist   : 62.9 km  (range 38-114 km)
+    Mean Z_crest   : 8.150  (all-TP mean ~= 14.064)
+    Mean prob_EQ   : 0.3399
+
+  COMPARISON CONTEXT:
+    All-TP Z_crest mean       : 14.064
+    All-FN Z_crest mean       : 7.616
+    All val EQ magnitude mean : 2.40
+    All val EQ depth mean     : 23.4 km

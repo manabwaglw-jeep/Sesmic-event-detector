@@ -1,0 +1,5 @@
+offset_s,events_detected,total_events,event_detection_rate_pct,first_p_window_detected_count,median_detection_delay_s,total_pre_windows,total_pre_false_alarms,pre_false_alarms_per_hour,total_post_windows,total_post_detections,total_post_missed,post_detection_rate_pct
+0,7,7,100.0,5,-2.96,286,1,1.26,344,339,5,98.55
+2,7,7,100.0,5,-2.9,285,1,1.26,338,333,5,98.52
+5,7,7,100.0,7,-3.36,283,0,0.0,340,337,3,99.12
+8,7,7,100.0,5,-2.86,280,0,0.0,343,339,4,98.83

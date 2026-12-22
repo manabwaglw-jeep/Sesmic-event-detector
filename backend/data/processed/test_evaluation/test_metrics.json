@@ -1,0 +1,17 @@
+{
+  "accuracy": 0.9445,
+  "precision": 0.9829,
+  "recall": 0.9561,
+  "f1": 0.9694,
+  "roc_auc": 0.974,
+  "TP": 1613,
+  "TN": 122,
+  "FP": 28,
+  "FN": 74,
+  "total_earthquake_traces": 1687,
+  "total_noise_traces": 150,
+  "earthquake_detection_rate": 0.9561,
+  "noise_rejection_rate": 0.8133,
+  "false_positive_rate": 0.1867,
+  "false_negative_rate": 0.0439
+}

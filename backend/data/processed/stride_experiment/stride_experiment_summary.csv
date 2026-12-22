@@ -1,0 +1,5 @@
+stride_s,windows_processed,events_detected,first_p_detection,median_detection_delay_window_end_minus_P_s,post_p_detection_rate_pct,pre_p_false_alarm_windows,pre_p_false_alarm_events,false_alarms_per_hour,runtime_s
+10,630,7,5,7.04,98.55,1,1,1.2587,4.18
+5,1253,7,7,4.14,98.1,1,1,1.2654,10.95
+2,3122,7,7,2.78,97.6,3,3,3.8109,29.84
+1,6237,7,7,2.14,97.36,3,3,3.8176,55.9

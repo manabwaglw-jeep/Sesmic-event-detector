@@ -1,0 +1,29 @@
+offset_s,event_id,event_name,station,magnitude,distance_km,pre_p_windows,pre_p_false_alarms,post_p_windows,post_p_detections,post_p_missed,post_p_detection_rate_pct,earthquake_detected,first_p_window_detected,first_p_window_prob,p_wave_portion_in_first_window_s,detection_delay_s,max_prob_eq
+0,ridgecrest_2019_m64,"2019 M6.4 Ridgecrest Foreshock, CA",IU.TUC.00,6.4,725.7432572724367,44,0,46,46,0,100.0,True,True,0.8719,5.1,-4.9,0.983
+0,anchorage_2018_m71,"2018 M7.1 Anchorage Earthquake, AK",IU.COLA.00,7.1,407.08970514278894,38,0,52,52,0,100.0,True,True,0.9349,7.04,-2.96,0.9685
+0,magna_2020_m57,"2020 M5.7 Magna, Utah",IU.RSSD.00,5.7,759.7766366266236,43,0,47,44,3,93.62,True,True,0.8825,9.14,-0.86,0.9253
+0,stanley_2020_m65,"2020 M6.5 Stanley, Idaho",IU.RSSD.00,6.5,884.6123296940947,44,0,46,45,1,97.83,True,False,0.4763,3.64,3.64,0.9802
+0,sparta_2020_m51,"2020 M5.1 Sparta, North Carolina",IU.WCI.00,5.1,499.02020254226915,40,0,50,50,0,100.0,True,True,0.8196,4.78,-5.22,0.9424
+0,mineral_2011_m58,"2011 M5.8 Mineral, Virginia",IU.SSPA.00,5.8,299.76003399264323,34,0,56,56,0,100.0,True,True,0.9345,2.07,-7.93,0.9345
+0,napa_2014_m60,"2014 M6.0 South Napa, California",IU.COR.00,6.0,712.3549524119449,43,1,47,46,1,97.87,True,False,0.2732,1.64,1.64,0.9894
+2,ridgecrest_2019_m64,"2019 M6.4 Ridgecrest Foreshock, CA",IU.TUC.00,6.4,725.7432572724367,44,0,45,45,0,100.0,True,True,0.6864,7.1,-2.9,0.9869
+2,anchorage_2018_m71,"2018 M7.1 Anchorage Earthquake, AK",IU.COLA.00,7.1,407.08970514278894,38,0,51,51,0,100.0,True,True,0.8613,9.04,-0.96,0.965
+2,magna_2020_m57,"2020 M5.7 Magna, Utah",IU.RSSD.00,5.7,759.7766366266236,42,0,47,43,4,91.49,True,False,0.2924,1.14,1.14,0.9248
+2,stanley_2020_m65,"2020 M6.5 Stanley, Idaho",IU.RSSD.00,6.5,884.6123296940947,44,0,45,45,0,100.0,True,True,0.5532,5.64,-4.36,0.9861
+2,sparta_2020_m51,"2020 M5.1 Sparta, North Carolina",IU.WCI.00,5.1,499.02020254226915,40,0,49,49,0,100.0,True,True,0.8944,6.78,-3.22,0.9745
+2,mineral_2011_m58,"2011 M5.8 Mineral, Virginia",IU.SSPA.00,5.8,299.76003399264323,34,0,55,55,0,100.0,True,True,0.9345,4.07,-5.93,0.9345
+2,napa_2014_m60,"2014 M6.0 South Napa, California",IU.COR.00,6.0,712.3549524119449,43,1,46,45,1,97.83,True,False,0.3079,3.64,3.64,0.9945
+5,ridgecrest_2019_m64,"2019 M6.4 Ridgecrest Foreshock, CA",IU.TUC.00,6.4,725.7432572724367,43,0,46,46,0,100.0,True,True,0.7898,0.1,-9.9,0.9893
+5,anchorage_2018_m71,"2018 M7.1 Anchorage Earthquake, AK",IU.COLA.00,7.1,407.08970514278894,37,0,52,52,0,100.0,True,True,0.8415,2.04,-7.96,0.9805
+5,magna_2020_m57,"2020 M5.7 Magna, Utah",IU.RSSD.00,5.7,759.7766366266236,42,0,47,44,3,93.62,True,True,0.8855,4.14,-5.86,0.9277
+5,stanley_2020_m65,"2020 M6.5 Stanley, Idaho",IU.RSSD.00,6.5,884.6123296940947,44,0,45,45,0,100.0,True,True,0.6517,8.64,-1.36,0.983
+5,sparta_2020_m51,"2020 M5.1 Sparta, North Carolina",IU.WCI.00,5.1,499.02020254226915,40,0,49,49,0,100.0,True,True,0.8879,9.78,-0.22,0.9266
+5,mineral_2011_m58,"2011 M5.8 Mineral, Virginia",IU.SSPA.00,5.8,299.76003399264323,34,0,55,55,0,100.0,True,True,0.8815,7.07,-2.93,0.9277
+5,napa_2014_m60,"2014 M6.0 South Napa, California",IU.COR.00,6.0,712.3549524119449,43,0,46,46,0,100.0,True,True,0.5646,6.64,-3.36,0.9945
+8,ridgecrest_2019_m64,"2019 M6.4 Ridgecrest Foreshock, CA",IU.TUC.00,6.4,725.7432572724367,43,0,46,46,0,100.0,True,True,0.7548,3.1,-6.9,0.9916
+8,anchorage_2018_m71,"2018 M7.1 Anchorage Earthquake, AK",IU.COLA.00,7.1,407.08970514278894,37,0,52,52,0,100.0,True,True,0.9012,5.04,-4.96,0.9788
+8,magna_2020_m57,"2020 M5.7 Magna, Utah",IU.RSSD.00,5.7,759.7766366266236,42,0,47,45,2,95.74,True,True,0.9099,7.14,-2.86,0.9284
+8,stanley_2020_m65,"2020 M6.5 Stanley, Idaho",IU.RSSD.00,6.5,884.6123296940947,43,0,46,45,1,97.83,True,False,0.2816,1.64,1.64,0.9815
+8,sparta_2020_m51,"2020 M5.1 Sparta, North Carolina",IU.WCI.00,5.1,499.02020254226915,39,0,50,50,0,100.0,True,True,0.7993,2.78,-7.22,0.9299
+8,mineral_2011_m58,"2011 M5.8 Mineral, Virginia",IU.SSPA.00,5.8,299.76003399264323,33,0,56,55,1,98.21,True,False,0.2787,0.07,0.07,0.9281
+8,napa_2014_m60,"2014 M6.0 South Napa, California",IU.COR.00,6.0,712.3549524119449,43,0,46,46,0,100.0,True,True,0.713,9.64,-0.36,0.9898

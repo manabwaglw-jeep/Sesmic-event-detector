@@ -1,0 +1,131 @@
+======================================================================
+  EARTHQUAKE GUARD — MULTI-EVENT CONTINUOUS EVALUATION
+  Evaluating Trained Random Forest across 7 Independent Earthquakes
+======================================================================
+
+Loading trained Random Forest from: C:\Users\ACER\Documents\earthquake-guard\backend\data\processed\models\random_forest.joblib
+Active feature count: 41
+
+Processing [ridgecrest_2019_m64] — 2019 M6.4 Ridgecrest Foreshock, CA (IU.TUC)
+  Station Coordinates: lat=32.310, lon=-110.785 | Dist: 725.7 km
+  Theoretical P: +444.90 s from start (2019-07-04T17:35:24.904638) | S: +520.36 s
+  Pre-event noise window: 0.0 s to 444.9 s (~7.4 min)
+  Pre-P Noise Windows: 44 -> False Alarms: 0 (0.0%)
+  Post-P Signal Windows: 46 -> Detections: 46 (100.0%), Missed: 0
+  Detection Delay: -4.9 s | Max P(EQ): 0.9830 | Sustained: 460 s
+
+Processing [anchorage_2018_m71] — 2018 M7.1 Anchorage Earthquake, AK (IU.COLA)
+  Station Coordinates: lat=64.874, lon=-147.862 | Dist: 407.1 km
+  Theoretical P: +382.96 s from start (2018-11-30T17:30:22.958740) | S: +425.38 s
+  Pre-event noise window: 0.0 s to 383.0 s (~6.4 min)
+  Pre-P Noise Windows: 38 -> False Alarms: 0 (0.0%)
+  Post-P Signal Windows: 52 -> Detections: 52 (100.0%), Missed: 0
+  Detection Delay: -3.0 s | Max P(EQ): 0.9685 | Sustained: 520 s
+
+Processing [magna_2020_m57] — 2020 M5.7 Magna, Utah (IU.RSSD)
+  Station Coordinates: lat=44.121, lon=-104.036 | Dist: 759.8 km
+  Theoretical P: +430.86 s from start (2020-03-18T13:11:10.857310) | S: +509.49 s
+  Pre-event noise window: 0.0 s to 430.9 s (~7.2 min)
+  Pre-P Noise Windows: 43 -> False Alarms: 0 (0.0%)
+  Post-P Signal Windows: 47 -> Detections: 44 (93.6%), Missed: 3
+  Detection Delay: -0.9 s | Max P(EQ): 0.9253 | Sustained: 440 s
+
+Processing [stanley_2020_m65] — 2020 M6.5 Stanley, Idaho (IU.RSSD)
+  Station Coordinates: lat=44.121, lon=-104.036 | Dist: 884.6 km
+  Theoretical P: +446.36 s from start (2020-03-31T23:54:26.359805) | S: +537.29 s
+  Pre-event noise window: 0.0 s to 446.4 s (~7.4 min)
+  Pre-P Noise Windows: 44 -> False Alarms: 0 (0.0%)
+  Post-P Signal Windows: 46 -> Detections: 45 (97.8%), Missed: 1
+  Detection Delay: +3.6 s | Max P(EQ): 0.9802 | Sustained: 450 s
+
+Processing [sparta_2020_m51] — 2020 M5.1 Sparta, North Carolina (IU.WCI)
+  Station Coordinates: lat=38.229, lon=-86.294 | Dist: 499.0 km
+  Theoretical P: +405.22 s from start (2020-08-09T12:08:45.216110) | S: +458.55 s
+  Pre-event noise window: 0.0 s to 405.2 s (~6.8 min)
+  Pre-P Noise Windows: 40 -> False Alarms: 0 (0.0%)
+  Post-P Signal Windows: 50 -> Detections: 50 (100.0%), Missed: 0
+  Detection Delay: -5.2 s | Max P(EQ): 0.9424 | Sustained: 500 s
+
+Processing [mineral_2011_m58] — 2011 M5.8 Mineral, Virginia (IU.SSPA)
+  Station Coordinates: lat=40.636, lon=-77.888 | Dist: 299.8 km
+  Theoretical P: +347.93 s from start (2011-08-23T17:51:47.933618) | S: +381.86 s
+  Pre-event noise window: 0.0 s to 347.9 s (~5.8 min)
+  Pre-P Noise Windows: 34 -> False Alarms: 0 (0.0%)
+  Post-P Signal Windows: 56 -> Detections: 56 (100.0%), Missed: 0
+  Detection Delay: -7.9 s | Max P(EQ): 0.9345 | Sustained: 560 s
+
+Processing [napa_2014_m60] — 2014 M6.0 South Napa, California (IU.COR)
+  Station Coordinates: lat=44.586, lon=-123.305 | Dist: 712.4 km
+  Theoretical P: +438.36 s from start (2014-08-24T10:22:18.362410) | S: +512.60 s
+  Pre-event noise window: 0.0 s to 438.4 s (~7.3 min)
+  Pre-P Noise Windows: 43 -> False Alarms: 1 (2.3%)
+  Post-P Signal Windows: 47 -> Detections: 46 (97.9%), Missed: 1
+  Detection Delay: +1.6 s | Max P(EQ): 0.9894 | Sustained: 460 s
+
+Saved event summary to: multi_event_summary.csv
+
+[AGGREGATE OPERATIONAL METRICS]
+======================================================================
+  Total Independent Events Evaluated : 7
+  Events Successfully Detected       : 7 / 7 (100.0%)
+  Missed Events                      : 0
+  Total Pre-Event Noise Analyzed     : 0.79 hours (286 windows)
+  Total Pre-Event False Alarms       : 1
+  False Alarm Rate                   : 1.26 false alarms per pre-event hour (0.35%)
+  Median Detection Delay after P     : -3.0 seconds (mean: -2.4 s)
+  Overall Post-P Window Detection Rate: 98.5% (339 / 344 windows)
+======================================================================
+
+Saved multi-event timelines to: multi_event_probability_timelines.png
+Saved operational metrics plot to: multi_event_operational_metrics.png
+
+[REPRODUCIBILITY & DATA PROVENANCE CATALOG]
+----------------------------------------------------------------------
+  • 2019 M6.4 Ridgecrest Foreshock, CA
+    - Event ID: ridgecrest_2019_m64
+    - Origin: 2019-07-04T17:33:49.00 UTC | Lat: 35.705 | Lon: -117.504 | Depth: 10.5 km | Mag: 6.4 Mw
+    - Station: IU.TUC.00 (Tucson, Arizona, USA) | Epicentral Dist: 725.7 km
+    - Waveform Window: 2019-07-04T17:28:00.00 to 2019-07-04T17:43:00.00 (EarthScope/IRIS FDSN Client)
+    - P-wave Delay: -4.9 s | Pre-P False Alarms: 0 | Post-P Det Rate: 100.0%
+
+  • 2018 M7.1 Anchorage Earthquake, AK
+    - Event ID: anchorage_2018_m71
+    - Origin: 2018-11-30T17:29:29.00 UTC | Lat: 61.346 | Lon: -149.955 | Depth: 46.7 km | Mag: 7.1 Mw
+    - Station: IU.COLA.00 (College Outpost, Fairbanks, AK, USA) | Epicentral Dist: 407.1 km
+    - Waveform Window: 2018-11-30T17:24:00.00 to 2018-11-30T17:39:00.00 (EarthScope/IRIS FDSN Client)
+    - P-wave Delay: -2.96 s | Pre-P False Alarms: 0 | Post-P Det Rate: 100.0%
+
+  • 2020 M5.7 Magna, Utah
+    - Event ID: magna_2020_m57
+    - Origin: 2020-03-18T13:09:31.00 UTC | Lat: 40.751 | Lon: -112.078 | Depth: 11.9 km | Mag: 5.7 Mw
+    - Station: IU.RSSD.00 (Black Hills, South Dakota, USA) | Epicentral Dist: 759.8 km
+    - Waveform Window: 2020-03-18T13:04:00.00 to 2020-03-18T13:19:00.00 (EarthScope/IRIS FDSN Client)
+    - P-wave Delay: -0.86 s | Pre-P False Alarms: 0 | Post-P Det Rate: 93.6%
+
+  • 2020 M6.5 Stanley, Idaho
+    - Event ID: stanley_2020_m65
+    - Origin: 2020-03-31T23:52:31.00 UTC | Lat: 44.465 | Lon: -115.118 | Depth: 10.0 km | Mag: 6.5 Mw
+    - Station: IU.RSSD.00 (Black Hills, South Dakota, USA) | Epicentral Dist: 884.6 km
+    - Waveform Window: 2020-03-31T23:47:00.00 to 2020-04-01T00:02:00.00 (EarthScope/IRIS FDSN Client)
+    - P-wave Delay: 3.64 s | Pre-P False Alarms: 0 | Post-P Det Rate: 97.8%
+
+  • 2020 M5.1 Sparta, North Carolina
+    - Event ID: sparta_2020_m51
+    - Origin: 2020-08-09T12:07:37.00 UTC | Lat: 36.476 | Lon: -81.106 | Depth: 7.6 km | Mag: 5.1 Mw
+    - Station: IU.WCI.00 (Wyandotte Cave, Indiana, USA) | Epicentral Dist: 499.0 km
+    - Waveform Window: 2020-08-09T12:02:00.00 to 2020-08-09T12:17:00.00 (EarthScope/IRIS FDSN Client)
+    - P-wave Delay: -5.22 s | Pre-P False Alarms: 0 | Post-P Det Rate: 100.0%
+
+  • 2011 M5.8 Mineral, Virginia
+    - Event ID: mineral_2011_m58
+    - Origin: 2011-08-23T17:51:04.00 UTC | Lat: 37.936 | Lon: -77.933 | Depth: 6.0 km | Mag: 5.8 Mw
+    - Station: IU.SSPA.00 (Standing Stone, Pennsylvania, USA) | Epicentral Dist: 299.8 km
+    - Waveform Window: 2011-08-23T17:46:00.00 to 2011-08-23T18:01:00.00 (EarthScope/IRIS FDSN Client)
+    - P-wave Delay: -7.93 s | Pre-P False Alarms: 0 | Post-P Det Rate: 100.0%
+
+  • 2014 M6.0 South Napa, California
+    - Event ID: napa_2014_m60
+    - Origin: 2014-08-24T10:20:44.00 UTC | Lat: 38.215 | Lon: -122.312 | Depth: 11.1 km | Mag: 6.0 Mw
+    - Station: IU.COR.00 (Corvallis, Oregon, USA) | Epicentral Dist: 712.4 km
+    - Waveform Window: 2014-08-24T10:15:00.00 to 2014-08-24T10:30:00.00 (EarthScope/IRIS FDSN Client)
+    - P-wave Delay: 1.64 s | Pre-P False Alarms: 1 | Post-P Det Rate: 97.9%

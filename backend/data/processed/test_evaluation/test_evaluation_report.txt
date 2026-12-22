@@ -1,0 +1,97 @@
+======================================================================
+  EARTHQUAKE GUARD — FINAL TEST SET EVALUATION
+  Model: Random Forest (trained on train split, evaluated on unseen test)
+======================================================================
+
+[1] EVENT-LEVEL INTEGRITY VERIFICATION
+----------------------------------------------------------------------
+  Earthquake events in Train : 210
+  Earthquake events in Val   : 45
+  Earthquake events in Test  : 45
+  Overlap (Test & Train source_ids): 0 -> [PASS]
+  Overlap (Test & Val source_ids)  : 0 -> [PASS]
+  Overlap (Test traces in Train)   : 0 -> [PASS]
+  Total test traces                : 1837 (EQ: 1687, Noise: 150)
+  [CONFIRMED] Complete event-level isolation verified across all splits.
+
+[2] LOADING MODEL AND TEST FEATURES
+----------------------------------------------------------------------
+  Loading model from: C:\Users\ACER\Documents\earthquake-guard\backend\data\processed\models\random_forest.joblib
+  Model loaded: RandomForestClassifier (n_estimators=300)
+  Loading test features from: C:\Users\ACER\Documents\earthquake-guard\backend\data\processed\instance_features\test_features.csv
+  Feature count: 41 (dropped: ['E_rms', 'N_rms', 'Z_rms'])
+  Test rows: 1,837  |  Earthquakes: 1,687  |  Noise: 150
+
+[3] MODEL EVALUATION ON UNSEEN TEST SET
+----------------------------------------------------------------------
+  Accuracy                  : 0.9445
+  Precision (EQ=1)          : 0.9829
+  Recall (EQ=1)             : 0.9561
+  F1-score (EQ=1)           : 0.9694
+  ROC-AUC                   : 0.9740
+
+  Confusion Matrix:
+    TP (detected EQ)        :  1613 / 1687
+    TN (rejected noise)     :   122 / 150
+    FP (false alarms)       :    28 / 150
+    FN (missed EQ)          :    74 / 1687
+
+  Derived Operational Rates:
+    Earthquake Detection Rate : 95.61%
+    Noise Rejection Rate      : 81.33%
+    False Positive Rate (FPR) : 18.67%
+    False Negative Rate (FNR) : 4.39%
+
+  Detailed Classification Report:
+                    precision    recall  f1-score   support
+    
+         Noise (0)     0.6224    0.8133    0.7052       150
+    Earthquake (1)     0.9829    0.9561    0.9694      1687
+    
+          accuracy                         0.9445      1837
+         macro avg     0.8027    0.8847    0.8373      1837
+      weighted avg     0.9535    0.9445    0.9478      1837
+    
+
+[4] VALIDATION VS TEST COMPARISON
+----------------------------------------------------------------------
+  Metric           Validation         Test   Difference     % Change
+------------------------------------------------------------------
+  Accuracy             0.9492       0.9445      -0.0047       -0.50%
+  Precision            0.9823       0.9829      +0.0006       +0.06%
+  Recall               0.9614       0.9561      -0.0053       -0.55%
+  F1-score             0.9718       0.9694      -0.0024       -0.25%
+  ROC-AUC              0.9800       0.9740      -0.0060       -0.61%
+  TP                1446.0000    1613.0000    +167.0000      +11.55%
+  TN                 124.0000     122.0000      -2.0000       -1.61%
+  FP                  26.0000      28.0000      +2.0000       +7.69%
+  FN                  58.0000      74.0000     +16.0000      +27.59%
+
+[5] GENERALIZATION ASSESSMENT
+----------------------------------------------------------------------
+  Accuracy    : Validation = 0.9492, Test = 0.9445 (-0.50%) -> STABLE
+  Precision   : Validation = 0.9823, Test = 0.9829 (+0.06%) -> STABLE
+  Recall      : Validation = 0.9614, Test = 0.9561 (-0.55%) -> STABLE
+  F1-score    : Validation = 0.9718, Test = 0.9694 (-0.25%) -> STABLE
+  ROC-AUC     : Validation = 0.9800, Test = 0.9740 (-0.61%) -> STABLE
+
+[6] SAVING VISUALIZATIONS & ARTIFACTS
+----------------------------------------------------------------------
+  Saved confusion matrix to: C:\Users\ACER\Documents\earthquake-guard\backend\data\processed\models\test_confusion_matrix.png
+  Saved confusion matrix to: C:\Users\ACER\Documents\earthquake-guard\backend\data\processed\test_evaluation\test_confusion_matrix.png
+  Saved ROC curve to: C:\Users\ACER\Documents\earthquake-guard\backend\data\processed\models\test_roc_curve.png
+  Saved ROC curve to: C:\Users\ACER\Documents\earthquake-guard\backend\data\processed\test_evaluation\test_roc_curve.png
+  Saved test predictions to: C:\Users\ACER\Documents\earthquake-guard\backend\data\processed\test_evaluation\test_predictions.csv
+  Saved test metrics to: C:\Users\ACER\Documents\earthquake-guard\backend\data\processed\test_evaluation\test_metrics.json
+
+[7] SUMMARY
+======================================================================
+  - Model evaluated on 1,837 unseen traces (1,687 EQ across 45 unique events, 150 noise).
+  - Accuracy on test: 0.9445 (Validation: 0.9492, diff: -0.0047)
+  - Recall on test  : 0.9561 (Validation: 0.9614, diff: -0.0053)
+  - Precision on test: 0.9829 (Validation: 0.9823, diff: +0.0006)
+  - F1-score on test: 0.9694 (Validation: 0.9718, diff: -0.0024)
+  - ROC-AUC on test : 0.9740 (Validation: 0.9800, diff: -0.0060)
+  - Missed earthquakes (FN): 74 of 1687 (FNR: 4.39%)
+  - False alarms (FP)      : 28 of 150 (FPR: 18.67%)
+======================================================================

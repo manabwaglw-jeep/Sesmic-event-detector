@@ -1,0 +1,193 @@
+============================================================================
+EARTHQUAKE GUARD -- TEMPORAL DETECTOR REPLAY REPORT (REVISED AUDIT)
+Generated: 2026-10-11
+Configuration: Window=10.0s, Stride=5.0s, Frozen Model Threshold=0.50
+Model: backend/data/processed/models/random_forest.joblib (FROZEN, NO RETRAINING)
+============================================================================
+
+1. METHODOLOGY & OPERATIONAL CONSTRAINTS
+----------------------------------------------------------------------------
+[MEASURED] Model loaded strictly read-only from joblib file. No threshold tuning,
+no retraining, and no hyperparameter adjustments were performed.
+[MEASURED] Analysis window length is 10.0 seconds (1000 samples @ 100 Hz).
+Analysis stride is 5.0 seconds (500 samples @ 100 Hz).
+[MEASURED] Preprocessing (demean, 5% cosine taper, 1-20 Hz bandpass) and 41 feature
+extractions were executed per-window using a causal sliding ring buffer containing
+only samples up to the window's end time.
+[CAVEAT / MEASURED] Coordinate rotation (BH1/BH2 -> BHE/BHN) and polyphase resampling
+(40 Hz -> 100 Hz) were performed across each downloaded trace prior to windowing.
+In a real-time field deployment, rotation can be executed sample-by-sample via a 3x3
+matrix, but streaming polyphase resampling introduces a small FIR group delay.
+The present replay is causal at the window level, but not fully causal at the raw
+acquisition level.
+[STATUS NOTE] The 6.0 hours of extra quiet-period noise are PRELIMINARY and subject
+to a revised acquisition protocol awaiting formal user approval.
+
+2. EQUIVALENCE CHECK (REPLAY vs STRIDE-5 EXPERIMENT)
+----------------------------------------------------------------------------
+[MEASURED] The 7 continuous earthquake events (1,253 windows total) were evaluated
+through the causal replay code path and compared against the previously saved
+backend/data/processed/stride_experiment/predictions_stride_5s.csv.
+[MEASURED] Maximum absolute difference in predicted probability P(EQ): 0.000000.
+[MEASURED] Mean absolute difference in predicted probability P(EQ): 0.000000.
+[MEASURED] Number of mismatched probability values exceeding 1e-6: 0 of 1,253.
+[INTERPRETATION] The causal ring buffer implementation reproduces the offline
+stride experiment outputs to machine precision.
+
+3. DEFINITIONS OF TIMING & RATE METRICS
+----------------------------------------------------------------------------
+[MEASURED] "First Crossing Time": Window end time of the very first window where
+P(EQ) >= 0.50.
+[MEASURED] "Detection Time": Window end time of the window that formally satisfied
+the active temporal rule (Rule 0, A, B, or C).
+[MEASURED] "Detection Delay": Detection Time minus theoretical P arrival time
+(computed via TauP IASP91 model).
+[MEASURED] "Post-P Active Detection Rate":
+  - Numerator: Number of signal windows (category 'post_P' or 'contains_P') where
+    detector state is active (for Rule 0: P(EQ) >= 0.50; for Rules A-C: state ==
+    EARTHQUAKE_ACTIVE).
+  - Denominator: Total number of signal windows (category 'post_P' or 'contains_P'),
+    which equals 684 windows across the 7 events.
+  - Numerator values:
+      Rule 0: 676 active windows / 684 total = 98.83%
+      Rule A: 671 active windows / 684 total = 98.10%
+      Rule B: 671 active windows / 684 total = 98.10%
+      Rule C: 664 active windows / 684 total = 97.08%
+  - Why Rules A and B match 98.10%: In all 7 events, the initial onset window
+    crossing 0.5 transitions to POSSIBLE_EVENT before confirmation. Exactly 5
+    onset windows across the dataset were in POSSIBLE_EVENT rather than
+    EARTHQUAKE_ACTIVE (676 - 5 = 671). Both rules confirmed on the subsequent step,
+    yielding identical active counts (671 / 684 = 98.10%).
+
+4. EMPIRICAL RESULTS TABLE (INCLUDING RULE 0 BASELINE)
+----------------------------------------------------------------------------
+[MEASURED] Full comparison across Rule 0 and temporal rules A, B, C:
+
+Metric                              Rule 0 (Raw)   Rule A (2-cons)  Rule B (2-of-3)  Rule C (3-cons)
+----------------------------------------------------------------------------------------------------
+Events Evaluated                         7               7                7                7
+Events Detected                          7               7                7                7
+Missed Events                            0               0                0                0
+First-Crossing Delay (median)        +4.14 s         +4.14 s          +4.14 s          +4.14 s
+Detection Delay vs P (median)        +4.14 s         +9.14 s          +9.14 s         +14.14 s
+Detection Delay vs P (mean)          +4.06 s         +9.06 s          +9.06 s         +14.06 s
+Post-P Active Detection Rate          98.83%          98.10%           98.10%           97.08%
+Max Consecutive Active Windows           110             110              110              109
+
+Pre-P Noise Hours (7 Events)          0.79 h          0.79 h           0.79 h           0.79 h
+Pre-P Raw Flagged Windows (P>=0.5)         1               1                1                1
+Pre-P Active Windows (Strict)              1               0                0                0
+Pre-P Merged Alarms (Strict)               1               0                0                0
+Pre-P False Alarms / Hour (Strict)    1.266           0.000            0.000            0.000
+Pre-P Active Windows (Tolerant)            1               0                0                0
+Pre-P Merged Alarms (Tolerant)             1               0                0                0
+Pre-P False Alarms / Hour (Tolerant)  1.266           0.000            0.000            0.000
+Near-P Flagged Windows (within 2s)         0               0                0                0
+
+[PRELIMINARY] Quiet Noise Hours       6.00 h          6.00 h           6.00 h           6.00 h
+Quiet Raw Flagged Windows                  2               2                2                2
+Quiet Active Windows                       2               0                3                0
+Quiet Merged False Alarms                  2               0                1                0
+Quiet False Alarms / Hour             0.333           0.000            0.167            0.000
+
+Combined Noise Hours                  6.79 h          6.79 h           6.79 h           6.79 h
+Combined Merged False Alarms               3               0                1                0
+Combined False Alarm Rate (/hour)     0.442           0.000            0.147            0.000
+
+Mean Compute Time per Window        24.70 ms        26.60 ms         23.42 ms         24.08 ms
+Median Compute Time per Window      21.35 ms        22.93 ms         20.43 ms         20.69 ms
+Max Compute Time per Window        112.87 ms        97.62 ms         89.16 ms        151.83 ms
+
+5. PRE-P FALSE ALARM BREAKDOWN: STRICT vs TOLERANT
+----------------------------------------------------------------------------
+[MEASURED] In the 7 development events at 5 s stride, exactly one window prior to
+theoretical P arrival had P(EQ) >= 0.50:
+  - Event: napa_2014_m60, Station: IU.COR.00
+  - Window interval: 260.0 s to 270.0 s (P(EQ) = 0.5068)
+  - Theoretical P arrival: 438.36 s
+  - Interval before P: 168.36 s prior to theoretical onset
+[MEASURED] There are ZERO flagged windows in the near_P interval (ending within
+2.0 s before P) across all 7 events at 5 s stride.
+[MEASURED] Therefore, strict (window_end <= P) and tolerant (ignoring near_P)
+metrics yield identical counts on this dataset:
+  - Rule 0: 1 raw flagged window -> 1 false alarm event.
+  - Rules A, B, C: 0 active windows -> 0 false alarm events.
+
+6. PRELIMINARY QUIET-NOISE AUDIT & USGS COMCAT CROSS-CHECK
+----------------------------------------------------------------------------
+[MEASURED] In the 6.0 hours of preliminary quiet data (2.0 hours each for IU.COR,
+IU.TUC, IU.SSPA on 2023-05-15 02:00:00 to 04:00:00 UTC), exactly two windows had
+P(EQ) >= 0.50, both at station IU.TUC:
+  1. Window Step 872:
+     - Window start: 4360.0 s (2023-05-15 03:12:40 UTC)
+     - Window end:   4370.0 s (2023-05-15 03:12:50 UTC)
+     - Probability:  P(EQ) = 0.5120
+     - Preceding window (871): P(EQ) = 0.4656
+     - Subsequent window (873): P(EQ) = 0.4054
+  2. Window Step 874:
+     - Window start: 4370.0 s (2023-05-15 03:12:50 UTC)
+     - Window end:   4380.0 s (2023-05-15 03:13:00 UTC)
+     - Probability:  P(EQ) = 0.5065
+     - Preceding window (873): P(EQ) = 0.4054
+     - Subsequent window (875): P(EQ) = 0.2869
+[MEASURED] Effect on temporal rules:
+  - Rule A and Rule C: The intermediate window 873 (P = 0.4054) broke the consecutive
+    streak, resulting in 0 active windows and 0 false alarms.
+  - Rule B: Because Rule B allows 1 sub-threshold window in the last 3, window 874
+    satisfied the '2 of 3' condition, triggering an active false alarm for 3 windows
+    (steps 874-876) before cooling down.
+
+[MEASURED] USGS ComCat Catalog Audit (covering 2023-05-15 01:30 to 04:00 UTC,
+including 30 minutes before the recording window):
+  - Query 1: Global M >= 5.0
+    URL: https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2023-05-15T01:30:00&endtime=2023-05-15T04:00:00&minmagnitude=5.0
+    Result: 0 events returned.
+  - Query 2 (TUC): M >= 2.5 within 5 degrees of IU.TUC (lat 32.310, lon -110.785)
+    URL: https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2023-05-15T01:30:00&endtime=2023-05-15T04:00:00&minmagnitude=2.5&latitude=32.31&longitude=-110.785&maxradius=5.0
+    Result: 0 events returned.
+  - Query 3 (Targeted TUC audit around 03:12:50 UTC, any magnitude within 10 degrees):
+    URL: https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2023-05-15T02:45:00&endtime=2023-05-15T03:30:00&latitude=32.310&longitude=-110.785&maxradius=10.0
+    Result: 0 events returned.
+  - Query 4 (COR): M >= 2.5 within 5 degrees of IU.COR (lat 44.586, lon -123.303)
+    Result: 1 event returned (M2.56, 2km NE of Almanor, CA at 03:20:05 UTC, ~440 km distant).
+    IU.COR raw flagged windows during this period: 0.
+  - Query 5 (SSPA): M >= 2.5 within 5 degrees of IU.SSPA (lat 40.636, lon -77.888)
+    Result: 0 events returned.
+[INTERPRETATION] The flagged windows at IU.TUC do NOT line up with any catalogued
+earthquake and represent local non-seismic station noise / instrument transients.
+
+7. COOLDOWN COMPARISON ON THE 7 DEVELOPMENT EVENTS
+----------------------------------------------------------------------------
+[MEASURED] Rule A evaluated across exit cooldown parameters N = 1, 2, 3, 5:
+
+Cooldown (N)  Ridgecrest  Anchorage  Magna  Stanley  Sparta  Mineral  Napa  Total Flips
+---------------------------------------------------------------------------------------
+N = 1              0          0        1       0       0        0       0        1
+N = 2              0          0        1       0       0        0       0        1
+N = 3              0          0        1       0       0        0       0        1
+N = 5              0          0        1       0       0        0       0        1
+
+[MEASURED] On this 7-event dataset, exactly one transition to EVENT_ENDED occurs across
+all values of N (at the late coda decay of Magna).
+[MEASURED] Inspection of the probability series for Magna reveals that after window
+start 865.0 s (where P drops to 0.4410), every subsequent window through the end of
+the recording remains strictly below 0.50 (probabilities range from 0.44 to 0.498).
+None crosses back above 0.50.
+[MEASURED] In the remaining 6 events, the signal remains active above 0.50 through
+the end of the recording, resulting in 0 exit transitions.
+[INTERPRETATION] Because the coda decay in this sample did not oscillate across
+the 0.50 boundary, cooldown parameters N=1 through N=5 yielded identical flip counts.
+The hypothesis that late coda causes rapid active/ended flickering is NOT observed
+in this 7-event dataset. Testing on longer late-coda recordings is necessary to
+determine whether N > 1 provides practical benefit.
+
+8. SCIENTIFIC LIMITATIONS
+----------------------------------------------------------------------------
+[HYPOTHESIS / UNPROVEN] "Rule A is superior to Rule B or C." This cannot be stated.
+The 7 events and 3 preliminary noise records are development samples. Rule A trades
+lower false alarm risk against a mandatory +5.0 s confirmation delay. Rule C trades
+lower risk against a +10.0 s confirmation delay.
+[HYPOTHESIS / UNPROVEN] "Overlapping windows provide independent confirmation."
+With 10 s windows and 5 s stride, adjacent windows share 50% identical samples.
+Their classification errors are physically correlated.
+============================================================================

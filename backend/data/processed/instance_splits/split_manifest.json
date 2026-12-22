@@ -1,0 +1,32 @@
+{
+  "random_seed": 42,
+  "train_ratio": 0.7,
+  "val_ratio": 0.15,
+  "test_ratio": 0.15,
+  "counts": {
+    "train": {
+      "eq_events": 210,
+      "eq_traces": 6809,
+      "noise_traces": 700,
+      "total_traces": 7509
+    },
+    "val": {
+      "eq_events": 45,
+      "eq_traces": 1504,
+      "noise_traces": 150,
+      "total_traces": 1654
+    },
+    "test": {
+      "eq_events": 45,
+      "eq_traces": 1687,
+      "noise_traces": 150,
+      "total_traces": 1837
+    }
+  },
+  "files": {
+    "train": "C:\\Users\\ACER\\Documents\\earthquake-guard\\backend\\data\\processed\\instance_splits\\train.csv",
+    "val": "C:\\Users\\ACER\\Documents\\earthquake-guard\\backend\\data\\processed\\instance_splits\\val.csv",
+    "test": "C:\\Users\\ACER\\Documents\\earthquake-guard\\backend\\data\\processed\\instance_splits\\test.csv"
+  },
+  "leakage_verified": true
+}

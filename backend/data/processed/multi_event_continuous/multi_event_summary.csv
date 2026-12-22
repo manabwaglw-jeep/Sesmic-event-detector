@@ -1,0 +1,8 @@
+event_id,event_name,station,station_name,magnitude,magnitude_type,depth_km,distance_km,total_windows,pre_p_windows,post_p_windows,pre_p_false_alarms,pre_p_false_alarm_rate_pct,earthquake_detected,detection_delay_s,max_prob_eq,missed_post_arrival_windows,post_arrival_detection_rate_pct,sustained_detection_duration_s,theoretical_p_rel_s,theoretical_s_rel_s
+ridgecrest_2019_m64,"2019 M6.4 Ridgecrest Foreshock, CA",IU.TUC.00,"Tucson, Arizona, USA",6.4,Mw,10.5,725.7,90,44,46,0,0.0,True,-4.9,0.983,0,100.0,460.0,444.9,520.36
+anchorage_2018_m71,"2018 M7.1 Anchorage Earthquake, AK",IU.COLA.00,"College Outpost, Fairbanks, AK, USA",7.1,Mw,46.7,407.1,90,38,52,0,0.0,True,-2.96,0.9685,0,100.0,520.0,382.96,425.38
+magna_2020_m57,"2020 M5.7 Magna, Utah",IU.RSSD.00,"Black Hills, South Dakota, USA",5.7,Mw,11.9,759.8,90,43,47,0,0.0,True,-0.86,0.9253,3,93.62,440.0,430.86,509.49
+stanley_2020_m65,"2020 M6.5 Stanley, Idaho",IU.RSSD.00,"Black Hills, South Dakota, USA",6.5,Mw,10.0,884.6,90,44,46,0,0.0,True,3.64,0.9802,1,97.83,450.0,446.36,537.29
+sparta_2020_m51,"2020 M5.1 Sparta, North Carolina",IU.WCI.00,"Wyandotte Cave, Indiana, USA",5.1,Mw,7.6,499.0,90,40,50,0,0.0,True,-5.22,0.9424,0,100.0,500.0,405.22,458.55
+mineral_2011_m58,"2011 M5.8 Mineral, Virginia",IU.SSPA.00,"Standing Stone, Pennsylvania, USA",5.8,Mw,6.0,299.8,90,34,56,0,0.0,True,-7.93,0.9345,0,100.0,560.0,347.93,381.86
+napa_2014_m60,"2014 M6.0 South Napa, California",IU.COR.00,"Corvallis, Oregon, USA",6.0,Mw,11.1,712.4,90,43,47,1,2.33,True,1.64,0.9894,1,97.87,460.0,438.36,512.6

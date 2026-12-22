@@ -1,0 +1,24 @@
+﻿# ============================================================
+# Earthquake Guard - Backend Dependencies
+# ============================================================
+# Core scientific computing
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.11.0
+
+# Seismological data processing
+# ObsPy provides tools for reading/writing seismic formats (MiniSEED, SAC, etc.)
+# and signal processing tailored to seismology.
+obspy>=1.4.0
+
+# Machine learning
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+# Web framework and ASGI server
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+
+# Utility
+python-multipart>=0.0.6   # For file upload support in FastAPI
+matplotlib>=3.7.0          # Waveform plotting

@@ -1,0 +1,153 @@
+======================================================================
+  EARTHQUAKE GUARD — FEATURE ABLATION EXPERIMENT
+======================================================================
+
+[1] LOADING DATA
+----------------------------------------------------------------------
+  Train: 7,509  (6,809 EQ + 700 noise)
+  Val  : 1,654  (1,504 EQ + 150 noise)
+
+  Experiment feature counts:
+    TIME_DOMAIN       23 features
+    FREQ_DOMAIN       18 features
+    CREST_ONLY         3 features
+    COMBINED          41 features
+
+  All feature names validated — no missing columns.
+
+[2] RUNNING EXPERIMENTS
+----------------------------------------------------------------------
+
+  --- TIME_DOMAIN (23 features) ---
+    Accuracy  : 0.9438
+    Precision : 0.9809
+    Recall    : 0.9568
+    F1        : 0.9687
+    ROC-AUC   : 0.9688
+    TP=1439  FP=28  FN=65  TN=122
+    Train time: 0.75s
+
+    Classification Report:
+                    precision    recall  f1-score   support
+      
+         Noise (0)       0.65      0.81      0.72       150
+            EQ (1)       0.98      0.96      0.97      1504
+      
+          accuracy                           0.94      1654
+         macro avg       0.82      0.89      0.85      1654
+      weighted avg       0.95      0.94      0.95      1654
+      
+    Saved: confusion_matrix_time_domain.png
+
+  --- FREQ_DOMAIN (18 features) ---
+    Accuracy  : 0.9063
+    Precision : 0.9530
+    Recall    : 0.9435
+    F1        : 0.9482
+    ROC-AUC   : 0.8914
+    TP=1419  FP=70  FN=85  TN=80
+    Train time: 0.81s
+
+    Classification Report:
+                    precision    recall  f1-score   support
+      
+         Noise (0)       0.48      0.53      0.51       150
+            EQ (1)       0.95      0.94      0.95      1504
+      
+          accuracy                           0.91      1654
+         macro avg       0.72      0.74      0.73      1654
+      weighted avg       0.91      0.91      0.91      1654
+      
+    Saved: confusion_matrix_freq_domain.png
+
+  --- CREST_ONLY (3 features) ---
+    Accuracy  : 0.9117
+    Precision : 0.9742
+    Recall    : 0.9275
+    F1        : 0.9503
+    ROC-AUC   : 0.9166
+    TP=1395  FP=37  FN=109  TN=113
+    Train time: 0.67s
+
+    Classification Report:
+                    precision    recall  f1-score   support
+      
+         Noise (0)       0.51      0.75      0.61       150
+            EQ (1)       0.97      0.93      0.95      1504
+      
+          accuracy                           0.91      1654
+         macro avg       0.74      0.84      0.78      1654
+      weighted avg       0.93      0.91      0.92      1654
+      
+    Saved: confusion_matrix_crest_only.png
+
+  --- COMBINED (41 features) ---
+    Accuracy  : 0.9492
+    Precision : 0.9823
+    Recall    : 0.9614
+    F1        : 0.9718
+    ROC-AUC   : 0.9800
+    TP=1446  FP=26  FN=58  TN=124
+    Train time: 0.95s
+
+    Classification Report:
+                    precision    recall  f1-score   support
+      
+         Noise (0)       0.68      0.83      0.75       150
+            EQ (1)       0.98      0.96      0.97      1504
+      
+          accuracy                           0.95      1654
+         macro avg       0.83      0.89      0.86      1654
+      weighted avg       0.96      0.95      0.95      1654
+      
+    Saved: confusion_matrix_combined.png
+
+[3] SIDE-BY-SIDE COMPARISON TABLE
+======================================================================
+
+  Metric                     TIME_DOMAIN       FREQ_DOMAIN        CREST_ONLY          COMBINED
+--------------------------------------------------------------------------------------------
+  N features                          23                18                 3                41
+  Accuracy                        0.9438            0.9063            0.9117            0.9492
+  Precision (EQ=1)                0.9809            0.9530            0.9742            0.9823
+  Recall (EQ=1)                   0.9568            0.9435            0.9275            0.9614
+  F1-score (EQ=1)                 0.9687            0.9482            0.9503            0.9718
+  ROC-AUC                         0.9688            0.8914            0.9166            0.9800
+  TP                                1439              1419              1395              1446
+  TN                                 122                80               113               124
+  FP                                  28                70                37                26
+  FN (missed EQ)                      65                85               109                58
+  Train time (s)                  0.7460            0.8070            0.6730            0.9460
+
+  Saved: ablation_results.csv
+  Saved: roc_curves_all.png
+  Saved: comparison_bar_chart.png
+  Saved: fn_comparison.png
+
+[4] KEY FINDINGS
+======================================================================
+
+  (All findings based on validation set only. No test set used.)
+
+  Ranked by Recall (earthquake detection rate):
+    1. COMBINED         Recall=0.9614  FN=58
+    2. TIME_DOMAIN      Recall=0.9568  FN=65
+    3. FREQ_DOMAIN      Recall=0.9435  FN=85
+    4. CREST_ONLY       Recall=0.9275  FN=109
+
+  Ranked by ROC-AUC (overall discrimination):
+    1. COMBINED         AUC=0.9800
+    2. TIME_DOMAIN      AUC=0.9688
+    3. CREST_ONLY       AUC=0.9166
+    4. FREQ_DOMAIN      AUC=0.8914
+
+  Fewest missed earthquakes (FN):
+    1. COMBINED         FN=58  Recall=0.9614
+    2. TIME_DOMAIN      FN=65  Recall=0.9568
+    3. FREQ_DOMAIN      FN=85  Recall=0.9435
+    4. CREST_ONLY       FN=109  Recall=0.9275
+
+  Note on the 10:1 class imbalance:
+  Accuracy alone is misleading. A model that predicts EQ for every
+  trace would get accuracy = n_EQ/(n_EQ+n_noise) = 91% trivially.
+  Recall and FN count are the primary safety-relevant metrics here.

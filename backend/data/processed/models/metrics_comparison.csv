@@ -1,0 +1,11 @@
+metric,logistic_regression,random_forest
+Accuracy,0.8827,0.9492
+Precision (EQ=1),0.991,0.9823
+Recall (EQ=1),0.879,0.9614
+F1-score (EQ=1),0.9316,0.9718
+ROC-AUC,0.9514,0.98
+TP,1322.0,1446.0
+TN,138.0,124.0
+FP,12.0,26.0
+FN,182.0,58.0
+Train time (s),0.444,1.317
